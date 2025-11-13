@@ -1,0 +1,67 @@
+<div class="container">
+  <h1>---- TP ANGULAR ----</h1>
+
+  <section class="form-section">
+    <h2>{{ editingId ? 'Editar Producto' : 'Crear nuevo producto' }}</h2>
+
+    <form (ngSubmit)="submitForm()" #objForm="ngForm">
+      <label>
+        Nombre:
+        <input type="text" name="Nombre" [(ngModel)]="form.name" required />
+      </label>
+
+      <label>
+        Color:
+        <input type="text" name="Color" [(ngModel)]="form.data!.color" />
+      </label>
+
+      <label>
+        Precio:
+        <input type="number" name="Precio" [(ngModel)]="form.data!.price" />
+      </label>
+
+      <button type="submit">
+        {{ editingId ? 'Actualizar' : 'Crear' }}
+      </button>
+      <button type="button" (click)="resetForm()" *ngIf="editingId">
+        Cancel
+      </button>
+    </form>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </section>
+
+  <section class="list-section">
+    <h2>Lista de Productos</h2>
+
+    <p *ngIf="loading">Cargando...</p>
+
+    <table *ngIf="!loading && objects.length">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Color</th>
+          <th>Precio</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let obj of objects">
+          <td>{{ obj.id }}</td>
+          <td>{{ obj.name }}</td>
+          <td>{{ obj.data?.color }}</td>
+          <td>{{ obj.data?.price }}</td>
+          <td>
+            <button (click)="edit(obj)">Editar</button>
+            <button (click)="delete(obj.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!loading && !objects.length">
+      No se encontraron objetos.
+    </p>
+  </section>
+</div>
